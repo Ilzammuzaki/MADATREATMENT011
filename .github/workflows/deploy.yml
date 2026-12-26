@@ -26,6 +26,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --legacy-peer-deps
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
       - name: Build single-file static site
         run: npm run build && node scripts/build-single-html.mjs --out dist/index.html
         env:

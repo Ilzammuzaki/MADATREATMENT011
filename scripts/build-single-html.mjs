@@ -73,9 +73,9 @@ html = html.replace(
     }
     let js = fs.readFileSync(jsPath, 'utf8');
 
-    // Inline Vite's new URL("asset.jpg", import.meta.url).href references
+    // Inline Vite/Rolldown new URL("asset.jpg" | 'asset.jpg' | `asset.jpg`, import.meta.url).href references
     js = js.replace(
-      /new URL\((["'])([^"']+)\1,\s*import\.meta\.url\)\.href/g,
+      /new URL\((["'`])([^"'`]+)\1\s*,\s*import\.meta\.url\)\.href/g,
       (urlMatch, _quote, assetName) => {
         const assetPath = path.join(path.dirname(jsPath), assetName);
         if (!fs.existsSync(assetPath)) {
