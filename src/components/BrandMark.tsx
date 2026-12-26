@@ -1,38 +1,45 @@
 import { SafeImage } from './SafeImage';
 
+export const OFFICIAL_LOGO_URL =
+  '/assets/aistudio/WhatsApp_Image_2026-12-26_at_16.29.57_c0ab81ff.jpeg';
+
 interface BrandMarkProps {
-  variant?: 'wordmark' | 'poster';
+  variant?: 'wordmark' | 'poster' | 'emblem';
   className?: string;
 }
 
 /**
- * BrandMark preserves the authentic MADA TREATMENT brand identity from the uploaded
- * Soft Opening poster without inventing a new symbolic mark.
+ * BrandMark displays the official MADA TREATMENT logo uploaded by the business owner.
  */
 export function BrandMark({ variant = 'wordmark', className = '' }: BrandMarkProps) {
-  if (variant === 'poster') {
+  if (variant === 'emblem') {
     return (
-      <div className={`inline-flex items-center gap-3 ${className}`}>
-        <div className="w-11 h-11 rounded-full overflow-hidden border border-[#D8B84E]/60 bg-white shrink-0">
-          <SafeImage
-            src="/assets/aistudio/WhatsApp_Image_2026-12-24_at_14.44.44__3__08863975.jpeg"
-            alt="Logo referensi MADA TREATMENT"
-            className="w-full h-full object-cover object-[38%_5%] scale-[2.6]"
-            fallbackLabel="MT"
-          />
-        </div>
-        <span className="font-serif text-xl font-semibold tracking-[0.06em] text-[#4B2B1E] whitespace-nowrap shrink-0">
-          MADA TREATMENT
-        </span>
+      <div
+        className={`overflow-hidden rounded-t-full rounded-b-lg border border-[#D8B84E]/55 bg-[#F4F0EB] shadow-sm shrink-0 ${className}`}
+      >
+        <SafeImage
+          src={OFFICIAL_LOGO_URL}
+          alt="Logo resmi MADA TREATMENT"
+          className="w-full h-full object-cover object-[50%_58%] scale-[1.16]"
+          fallbackLabel="MT"
+        />
       </div>
     );
   }
 
   return (
-    <span
-      className={`font-serif text-[21px] sm:text-[23px] font-semibold tracking-[0.06em] text-[#4B2B1E] whitespace-nowrap shrink-0 ${className}`}
-    >
-      MADA TREATMENT
+    <span className={`inline-flex items-center gap-2.5 shrink-0 ${className}`}>
+      <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden border border-[#D8B84E]/50 bg-[#F4F0EB] shrink-0">
+        <SafeImage
+          src={OFFICIAL_LOGO_URL}
+          alt="Logo resmi MADA TREATMENT"
+          className="w-full h-full object-cover object-[50%_58%] scale-[1.22]"
+          fallbackLabel="MT"
+        />
+      </span>
+      <span className="font-serif text-[19px] sm:text-[22px] font-semibold tracking-[0.06em] text-[#4B2B1E] whitespace-nowrap shrink-0">
+        MADA TREATMENT
+      </span>
     </span>
   );
 }

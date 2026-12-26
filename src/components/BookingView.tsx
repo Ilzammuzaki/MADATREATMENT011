@@ -359,7 +359,7 @@ export function BookingView({
                 className="inline-flex items-center justify-center gap-2 py-3.5 px-5 text-sm font-semibold text-white bg-[#B6382B] hover:bg-[#962C21] rounded-full transition-colors"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>WA Admin 1 ({settings.whatsappNglegok})</span>
+                <span>WA Ngilma Fadqia ({settings.whatsappNglegok})</span>
               </a>
               <a
                 href={buildWhatsappUrl(settings.whatsappTalun, waText)}

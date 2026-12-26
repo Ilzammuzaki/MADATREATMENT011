@@ -57,6 +57,25 @@ html = html.replace(
   }
 );
 
+// 1b. Inline local favicon <link rel="icon" href="..."> tags as data URIs
+html = html.replace(
+  /<link\b[^>]*rel=["']icon["'][^>]*href=["']([^"']+)["'][^>]*>/gi,
+  (match, href) => {
+    if (/^https?:\/\//i.test(href) || href.startsWith('data:')) {
+      return match;
+    }
+    const cleanHref = href.replace(/^\.\//, '').replace(/^\//, '');
+    const iconDistPath = path.join(distDir, cleanHref);
+    const iconPublicPath = path.join(rootDir, 'public', cleanHref);
+    const resolvedIcon = fs.existsSync(iconDistPath) ? iconDistPath : iconPublicPath;
+    if (!fs.existsSync(resolvedIcon)) {
+      return match;
+    }
+    const mime = getMimeType(resolvedIcon);
+    return `<link rel="icon" type="${mime}" href="${toDataUri(resolvedIcon)}" />`;
+  }
+);
+
 // 2. Collect local JS <script type="module" src="..."> tags and prepare inline classic script
 const inlinedScripts = [];
 html = html.replace(

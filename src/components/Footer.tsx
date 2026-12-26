@@ -1,6 +1,8 @@
 import { Instagram, MessageCircle, ShieldCheck } from 'lucide-react';
 import { DeliverySettings, PageId } from '../types';
 import { buildWhatsappUrl } from '../lib/format';
+import { OFFICIAL_LOGO_URL } from './BrandMark';
+import { SafeImage } from './SafeImage';
 
 interface FooterProps {
   settings: DeliverySettings;
@@ -19,13 +21,23 @@ export function Footer({ settings, onNavigate }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-[#D8B84E]/25">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-5">
-            <div>
-              <span className="font-serif text-2xl sm:text-3xl font-semibold tracking-[0.06em] text-[#FFF0E3]">
-                {settings.businessName}
-              </span>
-              <p className="mt-1 text-sm italic font-serif text-[#DDA878]">
-                {settings.tagline}
-              </p>
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-20 rounded-t-full rounded-b-lg overflow-hidden border border-[#D8B84E]/60 bg-[#F4F0EB] shrink-0">
+                <SafeImage
+                  src={OFFICIAL_LOGO_URL}
+                  alt="Logo resmi MADA TREATMENT"
+                  className="w-full h-full object-cover object-[50%_58%] scale-[1.16]"
+                  fallbackLabel="MT"
+                />
+              </div>
+              <div>
+                <span className="font-serif text-2xl sm:text-3xl font-semibold tracking-[0.06em] text-[#FFF0E3]">
+                  {settings.businessName}
+                </span>
+                <p className="mt-1 text-sm italic font-serif text-[#DDA878]">
+                  {settings.tagline}
+                </p>
+              </div>
             </div>
             <p className="text-sm text-[#FFF0E3]/75 leading-relaxed max-w-sm">
               Layanan perawatan kecantikan alami dan kunjungan homecare yang tenang langsung ke
@@ -96,17 +108,19 @@ export function Footer({ settings, onNavigate }: FooterProps) {
               <a
                 href={buildWhatsappUrl(
                   settings.whatsappNglegok,
-                  'Halo MADA TREATMENT Area Blitar, saya ingin konsultasi jadwal homecare.'
+                  'Halo Ngilma Fadqia (MADA TREATMENT), saya ingin konsultasi jadwal homecare area Blitar.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between py-2.5 border-b border-[#FFF0E3]/10 text-[#FFF0E3]/85 hover:text-white transition-colors"
+                className="flex items-center justify-between gap-3 py-2.5 border-b border-[#FFF0E3]/10 text-[#FFF0E3]/85 hover:text-white transition-colors"
               >
                 <span className="inline-flex items-center gap-2">
-                  <MessageCircle className="w-4 h-4 text-[#DDA878]" aria-hidden="true" />
-                  Area Blitar &amp; sekitarnya (Admin 1)
+                  <MessageCircle className="w-4 h-4 text-[#DDA878] shrink-0" aria-hidden="true" />
+                  <span>Ngilma Fadqia</span>
                 </span>
-                <span className="font-mono text-xs tabular-nums">{settings.whatsappNglegok}</span>
+                <span className="font-mono text-xs tabular-nums underline decoration-[#DDA878]/50 underline-offset-4">
+                  {settings.whatsappNglegok}
+                </span>
               </a>
               <a
                 href={buildWhatsappUrl(
@@ -115,13 +129,15 @@ export function Footer({ settings, onNavigate }: FooterProps) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between py-2.5 border-b border-[#FFF0E3]/10 text-[#FFF0E3]/85 hover:text-white transition-colors"
+                className="flex items-center justify-between gap-3 py-2.5 border-b border-[#FFF0E3]/10 text-[#FFF0E3]/85 hover:text-white transition-colors"
               >
                 <span className="inline-flex items-center gap-2">
-                  <MessageCircle className="w-4 h-4 text-[#DDA878]" aria-hidden="true" />
-                  Area Blitar &amp; sekitarnya (Admin 2)
+                  <MessageCircle className="w-4 h-4 text-[#DDA878] shrink-0" aria-hidden="true" />
+                  <span>Admin 2 (Area Blitar)</span>
                 </span>
-                <span className="font-mono text-xs tabular-nums">{settings.whatsappTalun}</span>
+                <span className="font-mono text-xs tabular-nums underline decoration-[#DDA878]/50 underline-offset-4">
+                  {settings.whatsappTalun}
+                </span>
               </a>
             </div>
             <p className="text-xs text-[#FFF0E3]/60 pt-1">
