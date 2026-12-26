@@ -251,8 +251,6 @@ export function BookingView({
     }
   };
 
-  const activeWa =
-    settings.hubPreset === 'talun' ? settings.whatsappTalun : settings.whatsappNglegok;
 
   if (confirmedBooking) {
     const waText = [
@@ -352,16 +350,27 @@ export function BookingView({
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 pt-2">
-            <a
-              href={buildWhatsappUrl(activeWa, waText)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 text-sm font-semibold text-white bg-[#B6382B] hover:bg-[#962C21] rounded-full transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>Kirim Konfirmasi WhatsApp</span>
-            </a>
+          <div className="space-y-3 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a
+                href={buildWhatsappUrl(settings.whatsappNglegok, waText)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 py-3.5 px-5 text-sm font-semibold text-white bg-[#B6382B] hover:bg-[#962C21] rounded-full transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>WA Admin 1 ({settings.whatsappNglegok})</span>
+              </a>
+              <a
+                href={buildWhatsappUrl(settings.whatsappTalun, waText)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 py-3.5 px-5 text-sm font-semibold text-[#FFF0E3] bg-[#4B2B1E] hover:bg-[#3A2016] rounded-full transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>WA Admin 2 ({settings.whatsappTalun})</span>
+              </a>
+            </div>
             <button
               type="button"
               onClick={() => {
@@ -369,7 +378,7 @@ export function BookingView({
                 setStep(1);
                 setScheduleSlot('');
               }}
-              className="py-3.5 px-6 text-sm font-medium text-[#4B2B1E] border border-[#4B2B1E]/25 hover:border-[#4B2B1E] rounded-full transition-colors cursor-pointer"
+              className="w-full py-3.5 px-6 text-sm font-medium text-[#4B2B1E] border border-[#4B2B1E]/25 hover:border-[#4B2B1E] rounded-full transition-colors cursor-pointer"
             >
               Buat Booking Baru
             </button>

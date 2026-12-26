@@ -45,7 +45,7 @@ export function HomecareView({ settings, onNavigate }: HomecareViewProps) {
           </h1>
           <p className="text-[15.5px] leading-[1.75] text-[#4B2B1E]/80">
             Tidak perlu menghadapi macet atau menunggu antrean. Cukup jadwalkan kunjungan dari HP,
-            periksa jarak rute dari titik hub {settings.hubPreset === 'talun' ? 'Talun' : 'Nglegok'},
+            periksa jarak rute dari titik layanan area Blitar dan sekitarnya,
             dan nikmati waktu istirahat terbaik di ruang favorit Anda.
           </p>
           <div className="pt-2">
@@ -98,7 +98,7 @@ export function HomecareView({ settings, onNavigate }: HomecareViewProps) {
             Tarif Transparan Berdasarkan Jarak Rute
           </h2>
           <p className="text-sm text-[#4B2B1E]/75 leading-relaxed">
-            Area utama mencakup <span className="font-medium">{settings.serviceAreas.join(', ')}</span>.
+            Area pelayanan mencakup <span className="font-medium">{settings.serviceAreas.join(', ')}</span>.
             {settings.isDemoConfig && (
               <>
                 {' '}

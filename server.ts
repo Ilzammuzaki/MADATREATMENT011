@@ -304,7 +304,7 @@ function getInitialDatabase(): DatabaseSchema {
       instagramHandle: '@mada_treatment',
       operatingHours: '09.00 – 19.00 WIB (Dengan Reservasi)',
       isDemoConfig: true,
-      serviceAreas: ['Nglegok', 'Talun', 'Garum', 'Blitar Kota', 'Kanigoro'],
+      serviceAreas: ['Blitar dan sekitarnya'],
     },
     treatments: [
       {
@@ -671,10 +671,17 @@ function readDb(): DatabaseSchema {
       db.migrations = [...migrations, MIGRATION_ID];
       fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2), 'utf8');
     }
+    const AREA_MIGRATION_ID = '2026-12-26-area-blitar';
+    const currentMigrations = Array.isArray(db.migrations) ? db.migrations : [];
+    if (!currentMigrations.includes(AREA_MIGRATION_ID)) {
+      db.deliverySettings.serviceAreas = ['Blitar dan sekitarnya'];
+      db.migrations = [...currentMigrations, AREA_MIGRATION_ID];
+      fs.writeFileSync(DB_PATH, JSON.stringify(db, null, 2), 'utf8');
+    }
     return db;
   } catch {
     const fallback = getInitialDatabase();
-    fallback.migrations = ['2026-12-26-packages-nail-art'];
+    fallback.migrations = ['2026-12-26-packages-nail-art', '2026-12-26-area-blitar'];
     fs.writeFileSync(DB_PATH, JSON.stringify(fallback, null, 2), 'utf8');
     return fallback;
   }

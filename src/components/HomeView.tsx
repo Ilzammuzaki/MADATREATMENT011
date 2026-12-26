@@ -92,8 +92,7 @@ export function HomeView({
             </h1>
             <p className="text-[16px] leading-[1.7] text-[#4B2B1E]/80 max-w-lg">
               Perawatan wajah dan relaksasi alami dengan sentuhan lembut yang dapat Anda nikmati
-              langsung di kenyamanan rumah. Melayani reservasi area{' '}
-              {settings.serviceAreas.slice(0, 3).join(', ')}, dan sekitarnya.
+              langsung di kenyamanan rumah. Melayani reservasi area Blitar dan sekitarnya.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">

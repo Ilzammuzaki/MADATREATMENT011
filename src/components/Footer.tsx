@@ -96,7 +96,7 @@ export function Footer({ settings, onNavigate }: FooterProps) {
               <a
                 href={buildWhatsappUrl(
                   settings.whatsappNglegok,
-                  'Halo MADA TREATMENT Area Nglegok, saya ingin konsultasi jadwal homecare.'
+                  'Halo MADA TREATMENT Area Blitar, saya ingin konsultasi jadwal homecare.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -104,14 +104,14 @@ export function Footer({ settings, onNavigate }: FooterProps) {
               >
                 <span className="inline-flex items-center gap-2">
                   <MessageCircle className="w-4 h-4 text-[#DDA878]" aria-hidden="true" />
-                  Area Nglegok sekitarnya
+                  Area Blitar &amp; sekitarnya (Admin 1)
                 </span>
                 <span className="font-mono text-xs tabular-nums">{settings.whatsappNglegok}</span>
               </a>
               <a
                 href={buildWhatsappUrl(
                   settings.whatsappTalun,
-                  'Halo MADA TREATMENT Area Talun, saya ingin konsultasi jadwal homecare.'
+                  'Halo MADA TREATMENT Area Blitar, saya ingin konsultasi jadwal homecare.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -119,7 +119,7 @@ export function Footer({ settings, onNavigate }: FooterProps) {
               >
                 <span className="inline-flex items-center gap-2">
                   <MessageCircle className="w-4 h-4 text-[#DDA878]" aria-hidden="true" />
-                  Area Talun sekitarnya
+                  Area Blitar &amp; sekitarnya (Admin 2)
                 </span>
                 <span className="font-mono text-xs tabular-nums">{settings.whatsappTalun}</span>
               </a>

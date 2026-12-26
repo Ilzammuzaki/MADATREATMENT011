@@ -1565,8 +1565,8 @@ export function AdminDashboard({ onExit, onCatalogMutated }: AdminDashboardProps
               <div>
                 <h2 className="font-serif text-2xl font-medium">Lokasi Pusat &amp; Tarif Ongkir</h2>
                 <p className="text-[#765546] mt-0.5">
-                  Konfigurasi awal memakai area Nglegok / Talun (DEMO) hingga koordinat resmi
-                  ditentukan pemilik.
+                  Konfigurasi awal melayani area Blitar dan sekitarnya (titik koordinat awal DEMO)
+                  hingga koordinat resmi ditentukan pemilik.
                 </p>
               </div>
 
@@ -1763,7 +1763,7 @@ export function AdminDashboard({ onExit, onCatalogMutated }: AdminDashboardProps
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="font-semibold">WhatsApp Area Nglegok</span>
+                  <span className="font-semibold">WhatsApp Area Blitar (Admin 1)</span>
                   <input
                     value={settings.whatsappNglegok}
                     onChange={(e) => setSettings({ ...settings, whatsappNglegok: e.target.value })}
@@ -1771,7 +1771,7 @@ export function AdminDashboard({ onExit, onCatalogMutated }: AdminDashboardProps
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="font-semibold">WhatsApp Area Talun</span>
+                  <span className="font-semibold">WhatsApp Area Blitar (Admin 2)</span>
                   <input
                     value={settings.whatsappTalun}
                     onChange={(e) => setSettings({ ...settings, whatsappTalun: e.target.value })}

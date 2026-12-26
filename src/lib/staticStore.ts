@@ -11,7 +11,8 @@ import {
 } from '../types';
 import { computeDeliveryFeeLocal } from './format';
 
-const STORAGE_KEY = 'mada_static_db_v2';
+const STORAGE_KEY = 'mada_static_db_v3';
+const LEGACY_V2_STORAGE_KEY = 'mada_static_db_v2';
 const LEGACY_STORAGE_KEY = 'mada_static_db_v1';
 
 const NEW_PROMO_PACKAGES_2026: Treatment[] = [
@@ -163,7 +164,7 @@ function createSeedDb(): StaticDb {
       instagramHandle: '@mada_treatment',
       operatingHours: '09.00 – 19.00 WIB (Dengan Reservasi)',
       isDemoConfig: true,
-      serviceAreas: ['Nglegok', 'Talun', 'Garum', 'Blitar Kota', 'Kanigoro'],
+      serviceAreas: ['Blitar dan sekitarnya'],
     },
     treatments: [
       {
@@ -504,6 +505,13 @@ function loadStaticDb(): StaticDb {
     if (raw) {
       return JSON.parse(raw) as StaticDb;
     }
+    const legacyV2Raw = window.localStorage.getItem(LEGACY_V2_STORAGE_KEY);
+    if (legacyV2Raw) {
+      const db = JSON.parse(legacyV2Raw) as StaticDb;
+      db.deliverySettings.serviceAreas = ['Blitar dan sekitarnya'];
+      saveStaticDb(db);
+      return db;
+    }
     const legacyRaw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (legacyRaw) {
       const db = JSON.parse(legacyRaw) as StaticDb;
@@ -521,6 +529,7 @@ function loadStaticDb(): StaticDb {
       if (db.deliverySettings.instagramHandle === '@madatreatment') {
         db.deliverySettings.instagramHandle = '@mada_treatment';
       }
+      db.deliverySettings.serviceAreas = ['Blitar dan sekitarnya'];
       saveStaticDb(db);
       return db;
     }

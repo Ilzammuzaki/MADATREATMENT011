@@ -43,11 +43,7 @@
     "operatingHours": "09.00 – 19.00 WIB (Dengan Reservasi)",
     "isDemoConfig": true,
     "serviceAreas": [
-      "Nglegok",
-      "Talun",
-      "Garum",
-      "Blitar Kota",
-      "Kanigoro"
+      "Blitar dan sekitarnya"
     ]
   },
   "treatments": [
@@ -462,6 +458,7 @@
   ],
   "bookingSeq": 1001,
   "migrations": [
-    "2026-12-26-packages-nail-art"
+    "2026-12-26-packages-nail-art",
+    "2026-12-26-area-blitar"
   ]
 }
