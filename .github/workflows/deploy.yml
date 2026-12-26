@@ -23,9 +23,9 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
       - name: Build single-file static site
         run: npm run build && node scripts/build-single-html.mjs --out dist/index.html
         env:
